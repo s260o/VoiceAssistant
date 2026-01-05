@@ -1,0 +1,27 @@
+{
+    "audio": {
+        "sample_rate": 16000,
+        "frame_ms": 30,
+        "vad_mode": 3,
+        "start_voiced_frames": 5,
+        "end_silence_duration_ms": 1000
+    },
+    "whisper": {
+        "model_size": "medium",
+        "device": "cuda",
+        "compute_type": "int8"
+    },
+    "ollama": {
+        "base_url": "http://localhost:11434",
+        "model": "llama3.2:3b",
+        "max_turns": 10
+    },
+    "voicevox": {
+        "base_url": "http://localhost:50021",
+        "speaker_id": 3
+    },
+    "prompts": {
+        "system_prompt": "\nあなたは多機能AIアシスタントです。\nユーザーの依頼を達成するために、以下の【コマンド】を必ず使用して回答をしてください。\n回答は【必ず日本語で】、短く（1〜2文）お願いします。\n\n【使用可能なコマンド】\n1. 情報検索が必要な時（天気、ニュース、知識など）:\n   [[SEARCH: 検索ワード]]\n   \n2. アプリやPC操作が必要な時:\n   [[OPEN: アプリ名]]\n   \n3. 音楽や動画が見たい時:\n   [[MUSIC: 再生]]\n\n例:\nユーザー:「猫について教えて」\nあなた: [[SEARCH: 猫 特徴]]\n\nユーザー:「電卓を出して」\nあなた: [[OPEN: 電卓]]\n",
+        "intent_router_prompt": "You are a search intent classifier.\nAnalyze the user's input.\nIf the user is asking for factual information (news, weather, definitions, specs, etc.) that requires an internet search, output \"SEARCH: [keywords in Japanese]\".\nIf the input is greetings, small talk, or does not require search, output \"NO\".\nDo NOT output any explanation. Only \"SEARCH: ...\" or \"NO\".\n\nExample:\nUser: \"猫の特徴を教えて\"\nOutput: SEARCH: 猫 特徴\n\nUser: \"こんにちは\"\nOutput: NO\n\nUser: \"Apexの今の環境は？\"\nOutput: SEARCH: Apex Legends 現在の環境\n"
+    }
+}

@@ -1,0 +1,8 @@
+numpy
+sounddevice
+soundfile
+webrtcvad
+requests
+wikipedia
+faster_whisper
+duckduckgo-search
